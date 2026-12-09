@@ -32,18 +32,39 @@ void BEEP_Beep(uint32_t ms)
 }
 
 /**
- * @brief  两短一长提示音
- *         短(200ms) - 停(200ms) - 短(200ms) - 停(200ms) - 长(600ms) - 停(1000ms)
+ * @brief  标准 SOS 求救信号：三短三长三短（共 9 声）
+ *         滴-滴-滴  嘟——嘟——嘟——  滴-滴-滴
  *         时序参数在 bsp_beep.h 中用宏定义，可按需修改
  */
-void BEEP_TwoShortOneLong(void)
+void BEEP_SOS(void)
 {
+    /* 三短：S */
     BEEP_Beep(BEEP_SHORT_MS);
     SysTick_Delay_Ms(BEEP_GAP_MS);
 
     BEEP_Beep(BEEP_SHORT_MS);
+    SysTick_Delay_Ms(BEEP_GAP_MS);
+
+    BEEP_Beep(BEEP_SHORT_MS);
+    SysTick_Delay_Ms(BEEP_GAP_MS);
+
+    /* 三长：O */
+    BEEP_Beep(BEEP_LONG_MS);
     SysTick_Delay_Ms(BEEP_GAP_MS);
 
     BEEP_Beep(BEEP_LONG_MS);
+    SysTick_Delay_Ms(BEEP_GAP_MS);
+
+    BEEP_Beep(BEEP_LONG_MS);
+    SysTick_Delay_Ms(BEEP_GAP_MS);
+
+    /* 三短：S */
+    BEEP_Beep(BEEP_SHORT_MS);
+    SysTick_Delay_Ms(BEEP_GAP_MS);
+
+    BEEP_Beep(BEEP_SHORT_MS);
+    SysTick_Delay_Ms(BEEP_GAP_MS);
+
+    BEEP_Beep(BEEP_SHORT_MS);
     SysTick_Delay_Ms(BEEP_LOOP_GAP_MS);
 }

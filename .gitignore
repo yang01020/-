@@ -54,6 +54,13 @@ keilkill.bat
 *.swo
 *~
 
+# Local source backup folders
+User/.bak_led/
+User/.bak_sos/
+
+# Keil UI layout files
+*.uvguix.*
+
 # OS generated files
 Thumbs.db
 .DS_Store

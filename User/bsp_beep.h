@@ -21,7 +21,7 @@
 #define BEEP_ON()          GPIO_SetBits(BEEP_GPIO_PORT, BEEP_GPIO_PIN)
 #define BEEP_OFF()         GPIO_ResetBits(BEEP_GPIO_PORT, BEEP_GPIO_PIN)
 
-/* ---------- 两短一长时序参数，单位 ms，可自行修改 ---------- */
+/* ---------- SOS 三短三长三短时序参数，单位 ms，可自行修改 ---------- */
 #define BEEP_SHORT_MS      200    /* 短音响 200ms */
 #define BEEP_GAP_MS        200    /* 每次响之间的间隔 200ms */
 #define BEEP_LONG_MS       600    /* 长音响 600ms */
@@ -30,6 +30,6 @@
 /* ---------- 函数声明 ---------- */
 void BEEP_GPIO_Config(void);
 void BEEP_Beep(uint32_t ms);
-void BEEP_TwoShortOneLong(void);
+void BEEP_SOS(void);
 
 #endif /* __BSP_BEEP_H */

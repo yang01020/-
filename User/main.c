@@ -12,12 +12,59 @@
   *         3. K2：切换蜂鸣器响 / 停
   *
   * 注意：本程序不使用 SysTick，也不使用 TIM 定时器。
+  *       延时期间每 5ms 扫描一次按键，短按即可响应。
   */
+
+static uint8_t led_enable  = 1;
+static uint8_t beep_enable = 0;
+
+/* 处理一次按键：检测到完整按下后切换对应状态 */
+static void KEY_Process(void)
+{
+    if (KEY1_Scan())
+    {
+        led_enable = !led_enable;
+        if (led_enable == 0)
+        {
+            LED_SetColor(LED_COLOR_OFF);
+        }
+    }
+
+    if (KEY2_Scan())
+    {
+        beep_enable = !beep_enable;
+        if (beep_enable)
+        {
+            BEEP_ON();
+        }
+        else
+        {
+            BEEP_OFF();
+        }
+    }
+}
+
+/*
+ * 边等边扫键：把 ms 毫秒拆成 5ms 的小段，
+ * 每小段扫一次按键，保证短按也能被检测到。
+ */
+static void Delay_With_KeyScan(uint16_t ms)
+{
+    while (ms >= 5)
+    {
+        KEY_Process();
+        Soft_Delay_ms(5);
+        ms -= 5;
+    }
+    if (ms > 0)
+    {
+        Soft_Delay_ms(ms);
+    }
+}
+
 int main(void)
 {
     uint8_t color_index = 0;
-    uint8_t led_enable  = 1;
-    uint8_t beep_enable = 0;
 
     LED_GPIO_Config();
     BEEP_GPIO_Config();
@@ -25,37 +72,14 @@ int main(void)
 
     while (1)
     {
-        /* K1：切换灯的显示状态 */
-        if (KEY1_Scan())
-        {
-            led_enable = !led_enable;
-            if (led_enable == 0)
-            {
-                LED_SetColor(LED_COLOR_OFF);
-            }
-        }
+        KEY_Process();
 
-        /* K2：切换蜂鸣器状态 */
-        if (KEY2_Scan())
-        {
-            beep_enable = !beep_enable;
-            if (beep_enable)
-            {
-                BEEP_ON();
-            }
-            else
-            {
-                BEEP_OFF();
-            }
-        }
-
-        /* 灯允许显示时，按软件节拍切换颜色 */
         if (led_enable)
         {
             LED_SetColor(LED_Color_Table[color_index]);
-            Soft_Delay_ms(LED_STEP_MS);
+            Delay_With_KeyScan(LED_STEP_MS);
             LED_SetColor(LED_COLOR_OFF);
-            Soft_Delay_ms(100);
+            Delay_With_KeyScan(100);
 
             color_index++;
             if (color_index >= 6)
@@ -65,7 +89,7 @@ int main(void)
         }
         else
         {
-            Soft_Delay_ms(10);
+            Delay_With_KeyScan(10);
         }
     }
 }

@@ -73,8 +73,3 @@ ehthumbs.db
 
 # Other
 *.dep
-
-# Teacher requirement: only keep the User folder on GitHub
-Libraries/
-Project/
-/*.txt

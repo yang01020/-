@@ -57,6 +57,7 @@ keilkill.bat
 # Local source backup folders
 User/.bak_led/
 User/.bak_sos/
+User/.bak_key_task/
 
 # Keil UI layout files
 *.uvguix.*
@@ -72,3 +73,8 @@ ehthumbs.db
 
 # Other
 *.dep
+
+# Teacher requirement: only keep the User folder on GitHub
+Libraries/
+Project/
+/*.txt

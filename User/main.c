@@ -12,17 +12,22 @@
   *         3. K2：切换蜂鸣器响 / 停
   *
   * 注意：本程序不使用 SysTick，也不使用 TIM 定时器。
-  *       延时期间每 5ms 扫描一次按键，短按即可响应。
+  *       按键采用外部中断（EXTI），按下立即响应，不受灯延时阻塞。
   */
 
 static uint8_t led_enable  = 1;
 static uint8_t beep_enable = 0;
 
-/* 处理一次按键：检测到完整按下后切换对应状态 */
+/* 处理按键中断置起的事件标志 */
 static void KEY_Process(void)
 {
-    if (KEY1_Scan())
+    if (KEY1_GetFlag())
     {
+        KEY1_ClearFlag();
+
+        /* 主循环里消抖：中断已退出，延时不会卡住中断响应 */
+        Soft_Delay_ms(20);
+
         led_enable = !led_enable;
         if (led_enable == 0)
         {
@@ -30,8 +35,13 @@ static void KEY_Process(void)
         }
     }
 
-    if (KEY2_Scan())
+    if (KEY2_GetFlag())
     {
+        KEY2_ClearFlag();
+
+        /* 主循环里消抖 */
+        Soft_Delay_ms(20);
+
         beep_enable = !beep_enable;
         if (beep_enable)
         {
@@ -44,42 +54,25 @@ static void KEY_Process(void)
     }
 }
 
-/*
- * 边等边扫键：把 ms 毫秒拆成 5ms 的小段，
- * 每小段扫一次按键，保证短按也能被检测到。
- */
-static void Delay_With_KeyScan(uint16_t ms)
-{
-    while (ms >= 5)
-    {
-        KEY_Process();
-        Soft_Delay_ms(5);
-        ms -= 5;
-    }
-    if (ms > 0)
-    {
-        Soft_Delay_ms(ms);
-    }
-}
-
 int main(void)
 {
     uint8_t color_index = 0;
 
     LED_GPIO_Config();
     BEEP_GPIO_Config();
-    KEY_GPIO_Config();
+    KEY_EXTI_Config();
 
     while (1)
     {
+        /* 按键由中断捕捉，主循环只需检查标志，响应及时 */
         KEY_Process();
 
         if (led_enable)
         {
             LED_SetColor(LED_Color_Table[color_index]);
-            Delay_With_KeyScan(LED_STEP_MS);
+            Soft_Delay_ms(LED_STEP_MS);
             LED_SetColor(LED_COLOR_OFF);
-            Delay_With_KeyScan(100);
+            Soft_Delay_ms(100);
 
             color_index++;
             if (color_index >= 6)
@@ -89,7 +82,7 @@ int main(void)
         }
         else
         {
-            Delay_With_KeyScan(10);
+            Soft_Delay_ms(10);
         }
     }
 }

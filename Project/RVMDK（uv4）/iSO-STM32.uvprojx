@@ -535,6 +535,16 @@
               <FileType>5</FileType>
               <FilePath>..\..\User\bsp_usart.h</FilePath>
             </File>
+            <File>
+              <FileName>bsp_systick.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\\..\\User\\bsp_systick.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_systick.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\\..\\User\\bsp_systick.h</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>

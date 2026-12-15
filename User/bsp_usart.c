@@ -1,5 +1,8 @@
 #include "bsp_usart.h"
 
+/* 最近收到的控制命令字符（'1'~'4'），0 表示无 */
+static volatile uint8_t s_cmd = 0;
+
 /*
  * USART1 初始化：TX=PA9（复用推挽），RX=PA10（浮空输入）
  * 115200 波特率，8 数据位，1 停止位，无校验
@@ -65,13 +68,28 @@ void USART1_SendString(const char *str)
     }
 }
 
-/* USART1 接收中断服务函数：收到什么就发回什么 */
+/* 取走命令字符（读后清零，避免重复执行） */
+uint8_t USART1_GetCmd(void)
+{
+    uint8_t cmd = s_cmd;
+    s_cmd = 0;
+    return cmd;
+}
+
+/* USART1 接收中断服务函数：回显 + 记录控制命令 */
 void USART1_IRQHandler(void)
 {
     if (USART_GetITStatus(USART1, USART_IT_RXNE) != RESET)
     {
         uint8_t ch = (uint8_t)USART_ReceiveData(USART1);
         USART1_SendByte(ch);                 /* 回显 */
+
+        /* 只把 1~4 当作控制命令 */
+        if (ch >= '1' && ch <= '4')
+        {
+            s_cmd = ch;
+        }
+
         USART_ClearITPendingBit(USART1, USART_IT_RXNE);
     }
 }

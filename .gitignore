@@ -1,0 +1,26 @@
+# Keil 编译中间产物
+*.o
+*.d
+*.crf
+*.axf
+*.htm
+*.dep
+*.lnp
+*.sct
+*.map
+*.lst
+
+# 备份 / 临时文件
+*.bak
+*.saved
+*.saved_uv4
+*.uvguix.*
+*.uvgui.*
+
+# 调试产物
+*.ini
+JLink Regs CM3.txt
+
+# 保留 Output/*.hex（方便直接烧录），其余不纳入
+Output/*
+!Output/*.hex

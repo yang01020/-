@@ -367,7 +367,7 @@
               <MiscControls></MiscControls>
               <Define>STM32F10X_HD, USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\Libraries\CMSIS;..\..\User;..\..\Libraries\FWlib\inc;..\..\User\Led;..\..\User\usart;..\..\User\ds18b20;..\..\User\Key;..\..\User\beep;..\..\User\lcd</IncludePath>
+              <IncludePath>..\..\Libraries\CMSIS;..\..\User;..\..\Libraries\FWlib\inc;..\..\User\Led;..\..\User\usart;..\..\User\ds18b20;..\..\User\Key;..\..\User\beep;..\..\User\lcd;..\..\User\sensor</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -544,6 +544,21 @@
               <FileName>bsp_systick.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\\..\\User\\bsp_systick.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>SENSOR</GroupName>
+          <Files>
+            <File>
+              <FileName>bsp_dht11.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\sensor\bsp_dht11.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_dht11.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\sensor\bsp_dht11.h</FilePath>
             </File>
           </Files>
         </Group>
